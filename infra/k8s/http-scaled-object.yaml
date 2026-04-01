@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: cool-mendeleev-0aff954c94-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-4b1abb-coll-7fc49f67c225427e93312855873ff7df/ # e.g. /infallible-naveen-... cool-mendeleev-0aff954c94/
+  scaleTargetRef:
+    name: cool-mendeleev-0aff954c94-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: cool-mendeleev-0aff954c94-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
